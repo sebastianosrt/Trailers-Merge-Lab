@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  fasthttp:
+    build: .
+    ports:
+      - "8080:8080"
+
+  falcon:
+    build:
+      context: ./falcon
+    ports:
+      - "9292:9292"
+
+  haproxy:
+    image: haproxy:2.8
+    ports:
+      - "80:80"
+      - "443:443"
+      - "8083:8080"
+    volumes:
+      - ./haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+      - ../certs:/usr/local/etc/haproxy/certs:ro
+    depends_on:
+      - fasthttp
+      - falcon

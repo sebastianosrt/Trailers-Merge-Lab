@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  envoy:
+    build:
+      context: ./envoy
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./envoy/envoy.yaml:/etc/envoy/envoy.yaml
+      - ../certs:/etc/envoy/certs:ro
+    depends_on:
+      - falcon
+    command: ["-c", "/etc/envoy/envoy.yaml"]
+    networks:
+      appnet: {}
+
+  falcon:
+    build:
+      context: ./falcon
+    volumes:
+      - ../certs:/app/certs:ro
+    ports:
+      - "9292:9292"
+    networks:
+      appnet:
+        ipv4_address: 172.28.0.10
+
+networks:
+  appnet:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/16
