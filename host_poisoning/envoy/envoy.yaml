@@ -13,9 +13,9 @@ static_resources:
           common_tls_context:
             tls_certificates:
             - certificate_chain:
-                filename: /etc/envoy/certs/falcon.crt
+                filename: /var/run/envoy-certs/falcon.crt
               private_key:
-                filename: /etc/envoy/certs/falcon.key
+                filename: /var/run/envoy-certs/falcon.key
             alpn_protocols:
             - h2
             - http/1.1
