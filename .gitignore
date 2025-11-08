@@ -57,4 +57,3 @@ build-iPhoneSimulator/
 .claude
 gems
 .bundle
-Gemfile.lock
