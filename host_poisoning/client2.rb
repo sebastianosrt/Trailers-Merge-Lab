@@ -5,8 +5,9 @@ require "async/http"
 
 ssl_context = OpenSSL::SSL::SSLContext.new
 ssl_context.verify_mode = OpenSSL::SSL::VERIFY_NONE
+ssl_context.alpn_protocols = ["h2"]
 
-endpoint = Async::HTTP::Endpoint.parse("https://falcon:8080", hostname: "localhost", ssl_context: ssl_context)
+endpoint = Async::HTTP::Endpoint.parse("https://localhost:9292", hostname: "localhost", ssl_context: ssl_context)
 
 Async do
 	peer = endpoint.connect
@@ -31,14 +32,15 @@ Async do
 		[":authority", "falcon:8080"],
 		[":path", endpoint.path],
 		["accept", "*/*"],
+		["host", "attacker.com"]
 	]
 
 	puts "Sending request on stream id=#{stream.id} state=#{stream.state}..."
-	#stream.send_headers(headers, Protocol::HTTP2::END_STREAM)
-	stream.send_headers(headers)
+	stream.send_headers(headers, Protocol::HTTP2::END_STREAM)
+	# stream.send_headers(headers)
 
-	trailers = [["host", "attacker.com"]]
-	stream.send_headers(trailers, Protocol::HTTP2::END_STREAM)
+	# trailers = [["host", "attacker.com"]]
+	# stream.send_headers(trailers, Protocol::HTTP2::END_STREAM)
 
 	puts "Waiting for response..."
 	$count = 0
