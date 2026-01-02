@@ -5,6 +5,7 @@ run do |env|
 	Console.info(self, "Received request:", env)
 	
 	request = Rack::Request.new(env)
+	p request
 	host = request.get_header('HTTP_HOST').to_s # vhost is configured, only 'falcon' is allowed
 	scheme = request.scheme
 
